@@ -9,7 +9,7 @@ class File extends Immutable.Record({
     path: String(),
 
     // Time when file data last modified
-    mtime: Date()
+    mtime: new Date()
 }) {
     getPath(): string {
         return this.get("path");
