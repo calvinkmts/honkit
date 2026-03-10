@@ -7,7 +7,7 @@ class TemplateOutput extends Immutable.Record(
         content: String(),
 
         // Map of blocks to replace / post process
-        blocks: Immutable.Map()
+        blocks: Immutable.Map<string, TemplateBlock>()
     },
     "TemplateOutput"
 ) {
@@ -15,7 +15,7 @@ class TemplateOutput extends Immutable.Record(
         return this.get("content");
     }
 
-    getBlocks(): TemplateBlock {
+    getBlocks(): Immutable.Map<string, TemplateBlock> {
         return this.get("blocks");
     }
 

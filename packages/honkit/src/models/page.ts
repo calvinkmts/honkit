@@ -1,4 +1,4 @@
-import Immutable from "immutable";
+import Immutable, { Collection } from "immutable";
 import yaml from "js-yaml";
 import File from "./file";
 import { hashString } from "./hash";
@@ -81,7 +81,7 @@ class Page extends Immutable.Record({
 
     static fromJSON(json: {
         file: { [key: string]: any };
-        atributes: Immutable.Iterable.Keyed<unknown, unknown>;
+        atributes: Collection.Keyed<unknown, unknown>;
         content: any;
         dir: any;
     }) {

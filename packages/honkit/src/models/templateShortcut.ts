@@ -9,7 +9,7 @@ import TemplateBlock from "./templateBlock";
 class TemplateShortcut extends Immutable.Record(
     {
         // List of parser names accepting this shortcut
-        parsers: Immutable.Map(),
+        parsers: Immutable.List<string>(),
 
         start: String(),
         end: String(),
@@ -35,7 +35,7 @@ class TemplateShortcut extends Immutable.Record(
         return this.get("endTag");
     }
 
-    getParsers(): Parser {
+    getParsers(): Immutable.List<string> {
         return this.get("parsers");
     }
 

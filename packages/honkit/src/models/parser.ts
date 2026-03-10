@@ -1,4 +1,4 @@
-import Immutable from "immutable";
+import Immutable, { Collection } from "immutable";
 import Promise from "../utils/promise";
 import { Parsers } from "@honkit/html";
 export type ParserOptions = {
@@ -8,7 +8,7 @@ class Parser extends Immutable.Record({
     name: String(),
 
     // List of extensions that can be processed using this parser
-    extensions: Immutable.List(),
+    extensions: Immutable.List<string>(),
 
     // Parsing functions
     readme: Function() as Parsers["readme"],
@@ -114,7 +114,7 @@ class Parser extends Immutable.Record({
      */
     static create(
         name: string,
-        extensions: string[] | Immutable.Iterable.Indexed<unknown>,
+        extensions: string[] | Collection.Indexed<string>,
         module: { readme: any; langs: any; summary: any; glossary: any; page: any; inline: any }
     ) {
         return new Parser({
